@@ -39,12 +39,12 @@ export class FunctionExpr extends Expr0<ExpressionValue> {
     ctx: IfcExpressionContext,
     localCtx: Map<string, any>
   ): ExprEvalError | ExpressionValue {
-    const functionArguments = [];
-    for (let i = 0; i < this.arguments.length; i++) {
-      const evalResult = this.arguments[i].evaluate(ctx, localCtx);
-      functionArguments.push(evalResult);
-    }
-    const evaluationResult = this.applyFunction(this.name, functionArguments);
+    const evaluationResult = this.applyFunction(
+      this.name,
+      this.arguments,
+      ctx,
+      localCtx
+    );
     if (isExprEvalSuccess(evaluationResult)) {
       return evaluationResult.result;
     }
@@ -53,7 +53,9 @@ export class FunctionExpr extends Expr0<ExpressionValue> {
 
   private applyFunction(
     name: string,
-    functionArgs: Array<ExprEvalResult<ExpressionValue>>
+    functionArgs: Array<Expr<ExpressionValue>>,
+    ctx: IfcExpressionContext,
+    localCtx: Map<string, any>
   ): ExprEvalResult<ExpressionValue> {
     const func = IfcExpressionFunctions.getFunction(name);
     if (isNullish(func)) {
@@ -65,7 +67,7 @@ export class FunctionExpr extends Expr0<ExpressionValue> {
         this.getTextSpan()
       );
     }
-    return func.evaluate(this, functionArgs);
+    return func.evaluateExpressions(this, functionArgs, ctx, localCtx);
   }
 
   protected buildExprString(builder: ExprStringBuilder) {

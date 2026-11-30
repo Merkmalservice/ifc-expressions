@@ -893,3 +893,89 @@ describe("ifcExpression", () => {
     expect(result).toStrictEqual(new ExprEvalSuccessObj(BooleanValue.true()));
   });
 });
+
+describe("IF evaluation", () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it.each([
+    'if(false, toNumber("abc"), "ok")',
+    'if(true, "ok", toNumber("abc"))',
+    'false.if(toNumber("abc"), "ok")',
+    'if(toLogical(true), "ok", toNumber("abc"), toNumber("abc"))',
+    'if(toLogical(false), toNumber("abc"), "ok", toNumber("abc"))',
+    'if(UNKNOWN, toNumber("abc"), toNumber("abc"), "ok")',
+    'if(false, toNumber("abc"), if(true, "ok", toNumber("abc")))',
+  ])("does not evaluate unused branches of %s", (input) => {
+    expect(IfcExpression.evaluate(input, ctxSimple)).toStrictEqual(
+      new ExprEvalSuccessObj(StringValue.of("ok"))
+    );
+  });
+
+  it.each([
+    [true, false, 0],
+    [false, false, 1],
+    [true, true, 0],
+    [false, true, 1],
+    [LogicalValue.UNKNOWN_VALUE, true, 2],
+  ] as const)(
+    "evaluates condition %s (logical: %s) once and only its selected branch",
+    (value, logical, selected) => {
+      const condition = logical ? E.logical(value) : E.boolean(value === true);
+      const branches = [E.string("then"), E.string("else")];
+      if (logical) {
+        branches.push(E.string("unknown"));
+      }
+      const conditionEvaluation = jest.spyOn(condition, "evaluate");
+      const branchEvaluations = branches.map((branch) =>
+        jest.spyOn(branch, "evaluate")
+      );
+      const localCtx = new Map<string, any>();
+
+      expect(
+        E.fun("IF", condition, ...branches).evaluate(ctxSimple, localCtx)
+      ).toStrictEqual(
+        new ExprEvalSuccessObj(
+          StringValue.of(["then", "else", "unknown"][selected])
+        )
+      );
+      expect(conditionEvaluation).toHaveBeenCalledTimes(1);
+      expect(conditionEvaluation).toHaveBeenCalledWith(ctxSimple, localCtx);
+      branchEvaluations.forEach((evaluation, index) => {
+        expect(evaluation).toHaveBeenCalledTimes(index === selected ? 1 : 0);
+      });
+      expect(branchEvaluations[selected]).toHaveBeenCalledWith(
+        ctxSimple,
+        localCtx
+      );
+    }
+  );
+
+  it.each([
+    ['if(true, toNumber("abc"), "ok")', ExprEvalStatus.MATH_ERROR],
+    ['if(false, "ok", toNumber("abc"))', ExprEvalStatus.MATH_ERROR],
+    ['if(UNKNOWN, "ok", "ok", toNumber("abc"))', ExprEvalStatus.MATH_ERROR],
+  ])(
+    "preserves condition and selected-branch errors in %s",
+    (input, status) => {
+      expect(IfcExpression.evaluate(input, ctxSimple)).toMatchObject({
+        status,
+      });
+    }
+  );
+
+  it("does not evaluate either branch when the condition fails", () => {
+    const condition = E.fun("TONUMBER", E.string("abc"));
+    const thenValue = E.string("then");
+    const elseValue = E.string("else");
+    const thenEvaluation = jest.spyOn(thenValue, "evaluate");
+    const elseEvaluation = jest.spyOn(elseValue, "evaluate");
+    const expression = E.fun("IF", condition, thenValue, elseValue);
+    expression.toExprString();
+
+    expect(expression.evaluate(ctxSimple, new Map())).toMatchObject({
+      status: ExprEvalStatus.MATH_ERROR,
+    });
+    expect(thenEvaluation).not.toHaveBeenCalled();
+    expect(elseEvaluation).not.toHaveBeenCalled();
+  });
+});
