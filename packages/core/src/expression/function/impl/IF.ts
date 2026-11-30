@@ -22,6 +22,7 @@ import { MissingFunctionArgumentException } from "../../../error/MissingFunction
 import { Value } from "../../../value/Value.js";
 import { Expr } from "../../Expr.js";
 import { LogicalValue } from "../../../value/LogicalValue.js";
+import { IfcExpressionContext } from "../../../context/IfcExpressionContext.js";
 
 export class IF extends Func {
   private static readonly ARG_NAME_CONDITION = "condition";
@@ -114,6 +115,66 @@ export class IF extends Func {
         }
       }
     }
+  }
+
+  evaluateExpressions(
+    callingExpr: FunctionExpr,
+    argumentExpressions: Array<Expr<ExpressionValue>>,
+    ctx: IfcExpressionContext,
+    localCtx: Map<string, any>
+  ): ExprEvalResult<ExpressionValue> {
+    const count = argumentExpressions.length;
+    const missingArgument = (index: number, message?: string) => {
+      const argumentName = this.formalArguments[index].name;
+      return new ExprEvalMissingRequiredFunctionArgumentErrorObj(
+        ExprKind.FUNCTION_ARGUMENTS,
+        message ??
+          `Required argument ${argumentName}, expected at position ${index} (starting at 0), is missing`,
+        this.name,
+        argumentName,
+        index,
+        callingExpr.getTextSpan()
+      );
+    };
+    if (count < 3) {
+      return missingArgument(count);
+    }
+
+    const conditionResult = this.formalArguments[0].transformValue(
+      callingExpr,
+      argumentExpressions[0].evaluate(ctx, localCtx)
+    );
+    if (!isExprEvalSuccess(conditionResult)) {
+      return conditionResult;
+    }
+
+    const condition = conditionResult.result as BooleanValue | LogicalValue;
+    const expectedCount = condition.getType().isSameTypeAs(Type.LOGICAL)
+      ? 4
+      : 3;
+    if (count < expectedCount) {
+      return missingArgument(
+        3,
+        `Argument ${IF.ARG_NAME_UNKNOWN} is required if the argument ${IF.ARG_NAME_CONDITION} is of type logical (i.e., can be true, false or unknown)`
+      );
+    }
+    if (count > expectedCount) {
+      return new ExprEvalSpuriousFunctionArgumentErrorObj(
+        expectedCount === 3
+          ? `Argument ${IF.ARG_NAME_UNKNOWN} is not allowed if the argument ${IF.ARG_NAME_CONDITION} is of type boolean (i.e., can only be true or false)`
+          : "Function expects (at most) 4 arguments",
+        this.name,
+        expectedCount === 3 ? IF.ARG_NAME_UNKNOWN : "[unexpected argument]",
+        expectedCount,
+        callingExpr.getTextSpan()
+      );
+    }
+
+    const selectedIndex = condition.isTrue() ? 1 : condition.isFalse() ? 2 : 3;
+    return this.formalArguments[selectedIndex].transformValue(
+      callingExpr,
+      argumentExpressions[selectedIndex].evaluate(ctx, localCtx)
+    );
   }
 
   protected calculateResult(

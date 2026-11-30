@@ -19,6 +19,7 @@ import { FunctionExpr } from "./FunctionExpr.js";
 import { Expr } from "../Expr.js";
 import { SpuriousFunctionArgumentException } from "../../error/SpuriousFunctionArgumentException.js";
 import { LocalizedText } from "../../documentation/Documentation.js";
+import { IfcExpressionContext } from "../../context/IfcExpressionContext.js";
 
 export abstract class Func {
   protected name: string;
@@ -123,6 +124,18 @@ export abstract class Func {
 
   public getName(): string {
     return this.name;
+  }
+
+  public evaluateExpressions(
+    callingExpr: FunctionExpr,
+    argumentExpressions: Array<Expr<ExpressionValue>>,
+    ctx: IfcExpressionContext,
+    localCtx: Map<string, any>
+  ): ExprEvalResult<ExpressionValue> {
+    const evaluatedArguments = argumentExpressions.map((argument) =>
+      argument.evaluate(ctx, localCtx)
+    );
+    return this.evaluate(callingExpr, evaluatedArguments);
   }
 
   public evaluate(
