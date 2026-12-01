@@ -8,6 +8,7 @@ import { ExpressionValue } from "../../value/ExpressionValue.js";
 import { ExprType } from "../../type/ExprType.js";
 import { Types } from "../../type/Types.js";
 import { ExprStringBuilder } from "../ExprStringBuilder.js";
+import { ParenthesisExpr } from "./ParenthesisExpr.js";
 
 export class ArrayExpr extends Expr0<ArrayValue> {
   private elements: Array<Expr<ExpressionValue>>;
@@ -19,6 +20,15 @@ export class ArrayExpr extends Expr0<ArrayValue> {
 
   getChildren(): Array<Expr<any>> {
     return [...this.elements];
+  }
+
+  static getLiteralElements(
+    expression: Expr<ExpressionValue>,
+  ): readonly Expr<ExpressionValue>[] | undefined {
+    while (expression instanceof ParenthesisExpr) {
+      expression = expression.sub;
+    }
+    return expression instanceof ArrayExpr ? expression.elements : undefined;
   }
 
   protected doEvaluate(

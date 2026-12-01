@@ -979,3 +979,105 @@ describe("IF evaluation", () => {
     expect(elseEvaluation).not.toHaveBeenCalled();
   });
 });
+
+describe("built-in argument evaluation", () => {
+  it.each([
+    [
+      "CHOOSE skips the result of a false case",
+      'choose([[false, toNumber("abc")], [true, 1]], 0)',
+      new NumericValue(1),
+    ],
+    [
+      "CHOOSE skips later conditions after a match",
+      'choose([[true, 1], [toNumber("abc") == 0, 2]], 0)',
+      new NumericValue(1),
+    ],
+    [
+      "CHOOSE skips later case results after a match",
+      'choose([[true, 1], [false, toNumber("abc")]], 0)',
+      new NumericValue(1),
+    ],
+    [
+      "CHOOSE skips the fallback after a match",
+      'choose([[true, 1], [false, 2]], toNumber("abc"))',
+      new NumericValue(1),
+    ],
+    [
+      "MAP skips the result of a nonmatching key",
+      'map(1, [[2, toNumber("abc")], [1, 10]], 0)',
+      new NumericValue(10),
+    ],
+    [
+      "MAP skips later keys after a match",
+      'map(1, [[1, 10], [toNumber("abc"), 20]], 0)',
+      new NumericValue(10),
+    ],
+    [
+      "MAP skips later results after a match",
+      'map(1, [[1, 10], [2, toNumber("abc")]], 0)',
+      new NumericValue(10),
+    ],
+    [
+      "MAP skips the fallback after a match",
+      'map(1, [[1, 10], [2, 20]], toNumber("abc"))',
+      new NumericValue(10),
+    ],
+    [
+      "AND skips the right operand when the left is false",
+      'and(false, toNumber("abc") == 0)',
+      BooleanValue.false(),
+    ],
+    [
+      "OR skips the right operand when the left is true",
+      'or(true, toNumber("abc") == 0)',
+      BooleanValue.true(),
+    ],
+    [
+      "IMPLIES skips the right operand when the left is false",
+      'implies(false, toNumber("abc") == 0)',
+      BooleanValue.true(),
+    ],
+    [
+      "XOR skips the right operand when the left is unknown",
+      'xor(UNKNOWN, toNumber("abc") == 0)',
+      LogicalValue.unknown(),
+    ],
+    [
+      "AT skips unselected elements of an array literal",
+      'at([1, toNumber("abc")], 0)',
+      new NumericValue(1),
+    ],
+    [
+      "AT resolves a negative index in a parenthesized array literal",
+      'at(([toNumber("abc"), 2]), -1)',
+      new NumericValue(2),
+    ],
+    [
+      "OR preserves a logical result when it skips a logical operand",
+      'or(true, toLogical(toNumber("abc") == 0))',
+      LogicalValue.true(),
+    ],
+    [
+      "AND preserves the runtime result type when the right operand has a union type",
+      "and(false, if(true, toLogical(true), false))",
+      LogicalValue.false(),
+    ],
+  ] as const)("%s", (_description, input, expected) => {
+    expect(IfcExpression.evaluate(input, ctxSimple)).toStrictEqual(
+      new ExprEvalSuccessObj(expected),
+    );
+  });
+
+  it.each([
+    'choose([[toNumber("abc") == 0, 1], [true, 2]], 0)',
+    'choose([[true, toNumber("abc")], [false, 2]], 0)',
+    'map(1, [[1, toNumber("abc")], [2, 20]], 0)',
+    'map(3, [[1, 10], [2, 20]], toNumber("abc"))',
+    'and(true, toNumber("abc") == 0)',
+    'at([1, toNumber("abc")], 1)',
+  ])("propagates errors from required inputs in %s", (input) => {
+    expect(IfcExpression.evaluate(input, ctxSimple)).toMatchObject({
+      status: ExprEvalStatus.MATH_ERROR,
+    });
+  });
+});

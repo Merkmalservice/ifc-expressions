@@ -48,10 +48,9 @@ export class FuncArgMappings extends FuncArg<any> {
 
   public static checkSingleMapping(
     callingExpr: FunctionExpr,
-    mappings: Array<ArrayValue>,
+    element: ExpressionValue,
     index: number
   ): ExprEvalError | undefined {
-    const element = mappings[index];
     if (!ArrayValue.isArrayValueType(element)) {
       return FuncArgMappings.makeError(
         callingExpr,
