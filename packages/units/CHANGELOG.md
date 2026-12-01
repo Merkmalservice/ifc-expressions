@@ -1,5 +1,11 @@
 # @ifc-expressions/units
 
+## 0.1.2
+
+### Patch Changes
+
+- 49b9a65: Include the package README with installation, provider setup, and expression examples on npm.
+
 ## 0.1.1
 
 ### Patch Changes
