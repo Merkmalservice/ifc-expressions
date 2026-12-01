@@ -1,0 +1,5 @@
+schema_version: 1
+target_path: packages/core/src/expression/structure
+head_tree: a355ea738d4b9a25d2a50e44f9f0e53d0d9e031a
+headline: Array literals, tuple typing, and parenthesized expressions
+summary_md: "ArrayExpr exposes each element as an expression child and derives a static tuple type from those children. Ordinary evaluation visits each element in order and returns the first error or a fully materialized ArrayValue. getLiteralElements unwraps ParenthesisExpr and exposes literal children to selection functions so they can evaluate only the elements they use. ParenthesisExpr otherwise delegates evaluation and typing to its child.\r\n"

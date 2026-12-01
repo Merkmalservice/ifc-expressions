@@ -1,5 +1,5 @@
 schema_version: 1
 target_path: packages/units-qudtlib
-head_tree: 8c86d6e795aceea6c1ce6fb18b4f5d9f5427a69b
+head_tree: e864535b3d153a5fbdc7227ffb82f998ed47817a
 headline: QUDT-backed units, measures, and completion
-summary_md: "QudtUnitProvider implements the provider-neutral units API with @qudtlib/allunits. It binds every portable IFC alias, delegates conversion and quantity-kind hierarchy to QUDT, and constructs scaled units for supported prefixes missing from the QUDT catalog. Lazy $unit.QUDT and $measure.QUDT catalogs expose case-sensitive upstream constant names with bounded completion. Integration tests exercise bindings, conversion, hierarchy, and parser compatibility across the upstream catalogs.\r\n"
+summary_md: "QudtUnitProvider implements the provider-neutral units API with @qudtlib/allunits. It binds every portable IFC alias, delegates conversion and quantity-kind hierarchy to QUDT, and constructs scaled units for supported prefixes missing from the QUDT catalog. Lazy $unit.QUDT and $measure.QUDT catalogs expose case-sensitive upstream constant names with bounded completion. Integration tests exercise bindings, conversion, hierarchy, and parser compatibility across the upstream catalogs. README.md provides a runnable conversion and explains how to discover QUDT catalog names.\r\n"
