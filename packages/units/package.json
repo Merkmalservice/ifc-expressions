@@ -1,6 +1,6 @@
 {
   "name": "@ifc-expressions/units",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Provider-neutral unit and measure support for @ifc-expressions/core",
   "type": "module",
   "exports": {
