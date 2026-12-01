@@ -1,0 +1,5 @@
+schema_version: 1
+target_path: packages/core/src/expression/function/arg
+head_tree: cd38ad00136e6859708e6021a789025d55846680
+headline: Argument validation and result transformations
+summary_md: "FuncArgBase applies separate hooks for successful values and evaluation errors. FuncArgLogicalOrBoolean validates the unboxed Boolean or logical value and preserves its wrapper. FuncArgMappings validates the outer mapping value and supplies an indexed shape check for individual pairs, which CHOOSE and MAP can apply as they reach them.\r\n"

@@ -1,0 +1,5 @@
+schema_version: 1
+target_path: packages/core/src/expression/function
+head_tree: 6a055a70de2a0f6abef2ba8864bc3e0b1565b2e6
+headline: Built-in dispatch, signatures, and argument evaluation
+summary_md: "FunctionExpr resolves built-ins in IfcExpressionFunctions and forwards argument expressions with both evaluation contexts. Func evaluates arguments eagerly by default, then applies the typed adapters in arg before calling an implementation in impl. Conditional, boolean, and array-selection built-ins override expression evaluation to defer unnecessary work while retaining Func.evaluate for already evaluated arguments. Static signatures and argument checks remain on Func and its implementations.\r\n"

@@ -1,5 +1,5 @@
 schema_version: 1
 target_path: packages/core/test
-head_tree: faefbbc4939c9723e017c09a512e34966df3928d
+head_tree: 426f79dd27739f06a7e304d16a9947a56169e376
 headline: Core parser, evaluator, and completion regression tests
-summary_md: "Jest tests cover syntax, stringification, evaluation, temporal and boxed values, public exports, and unwrapping. SimpleIfcExpressionContext supplies representative IFC accessors. Evaluation cases cover mixed boolean precedence, lazy EXISTS guards, and short-circuit fallback. Completion cases cover typed operators, nested arguments, and builtin-result members. Context-object tests cover nominal identity, delegated equality, and lazy member-provider behavior.\r\n"
+summary_md: "Jest tests cover expression syntax, stringification, evaluation, temporal and boxed values, public exports, and unwrapping. SimpleIfcExpressionContext supplies representative IFC accessors. Evaluation covers mixed boolean precedence, lazy EXISTS guards, AND and OR operators, and IF branch selection. Built-in regression cases specify which arguments CHOOSE, MAP, AND, OR, IMPLIES, XOR, and AT should skip. Completion cases cover typed operators, nested arguments, and builtin-result members. Context-object tests cover nominal identity, delegated equality, and lazy member-provider behavior.\r\n"
