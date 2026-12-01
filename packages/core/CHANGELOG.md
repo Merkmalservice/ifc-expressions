@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 4.0.1
+
+### Patch Changes
+
+- e758a25: Fix IF evaluating unused branches and propagating their errors.
+- e799556: Short-circuit boolean function calls and evaluate selections lazily in CHOOSE, MAP, and AT. Errors in skipped operands, mapping results, fallbacks, and array literal elements no longer fail the call.
+
 ## 4.0.0
 
 ### Major Changes
