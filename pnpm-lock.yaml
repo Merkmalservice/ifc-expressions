@@ -70,8 +70,8 @@ importers:
   packages/units-qudtlib:
     dependencies:
       '@qudtlib/allunits':
-        specifier: 7.1.0
-        version: 7.1.0(@types/node@26.6.6)(encoding@0.1.13)
+        specifier: 7.2.0
+        version: 7.2.0(@types/node@26.6.6)(encoding@0.1.13)
     devDependencies:
       '@ifc-expressions/core':
         specifier: workspace:*
@@ -837,12 +837,12 @@ packages:
     resolution: {integrity: sha512-pOr5+q1fLYKwFN3LAJuGZEnfXDcQ73zqgDHMtGy+K+uIoUqyY+6MeDCWFwfu+4EFuq76I5EPFofoNAI+Bmmq4A==}
     engines: {node: '>=22.13'}
 
-  '@qudtlib/allunits@7.1.0':
-    resolution: {integrity: sha512-dRaIHY4Ajy8OHVw6ymtbCRJ8rDv/0cmcVlUGHdc9MCX3xx7hvuogasEihk9k8DArAQvxdLpbMPTarG3iTIOE8g==}
+  '@qudtlib/allunits@7.2.0':
+    resolution: {integrity: sha512-xVp1/GTh7tHNunpfji6knr/NiCDwQiHWVxjrA7Ibl3DxDq9nzEqzsA2ziKnWZrMdMrs3W05ZGfD0maNV9zD8Iw==}
     engines: {node: '>=14.16'}
 
-  '@qudtlib/core@7.1.0':
-    resolution: {integrity: sha512-5OM4FHoGapEP9A21+YdaTMeFiaLVdz/22SlhEbaEAF2jVjU7XB19impIxOCjvPajJ0yN3EW3aY/mzgIg0Fqotg==}
+  '@qudtlib/core@7.2.0':
+    resolution: {integrity: sha512-oylOJP/0HHZc591SURtBUPRwsAn/cqN4V+Lf1hPn5LJZdGagD2G6+SkLczeP1pgGx0F3Y7xWcUHZ4Oomc6APPw==}
     engines: {node: '>=14.16'}
 
   '@sigstore/bundle@2.3.2':
@@ -5101,9 +5101,9 @@ snapshots:
 
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
 
-  '@qudtlib/allunits@7.1.0(@types/node@26.6.6)(encoding@0.1.13)':
+  '@qudtlib/allunits@7.2.0(@types/node@26.6.6)(encoding@0.1.13)':
     dependencies:
-      '@qudtlib/core': 7.1.0
+      '@qudtlib/core': 7.2.0
       decimal.js: 10.6.0
       gulp-cli: 3.1.0
       gulp-sourcemaps: 2.6.5
@@ -5118,7 +5118,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@qudtlib/core@7.1.0':
+  '@qudtlib/core@7.2.0':
     dependencies:
       decimal.js: 10.6.0
 
