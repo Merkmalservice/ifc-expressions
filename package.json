@@ -18,6 +18,6 @@
     "stage-release": "node .github/scripts/stage-release.mjs"
   },
   "devDependencies": {
-    "@changesets/cli": "3.0.3"
+    "@changesets/cli": "3.1.0"
   }
 }
