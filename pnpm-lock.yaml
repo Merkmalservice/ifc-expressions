@@ -18,8 +18,8 @@ importers:
   packages/core:
     dependencies:
       antlr4-c3:
-        specifier: ^3.4.4
-        version: 3.4.4
+        specifier: ^3.5.1
+        version: 3.5.1
       antlr4ng:
         specifier: ^3.0.16
         version: 3.0.16
@@ -1336,16 +1336,20 @@ packages:
 
   antlr-ng@1.0.10:
     resolution: {integrity: sha512-fw3NdsQP3dabuZrDhKAMewrBsY5KSAcMrvhWBVDmHYegv5D51pypzCYK1PpjaRVKcVeP/5xKfqJY31TvXACOdA==}
+    deprecated: antlr-ng 1.x is deprecated. Use @antlr-ng/antlr-ng 2.x with @antlr-ng/antlr-ng-default-generators instead.
     hasBin: true
 
-  antlr4-c3@3.4.4:
-    resolution: {integrity: sha512-ixp1i17ypbRzZnffdarIfCVEXJwPydtDt61SHMGkc+UCD7rrbfvHESTMTgx8jFhUgKAgcHyt9060kQ8nU3vlxA==}
+  antlr4-c3@3.5.1:
+    resolution: {integrity: sha512-KpXWC5E+z5PXYv3SQCl9jXQwAbJDPbrUd9Lid2BKQCOvYeswqomajMCYN6e/mWggawsnR1ralE7RJKkktj/6yg==}
 
   antlr4ng@3.0.15:
     resolution: {integrity: sha512-VELFqTfcpGI2bj6ScMWuxM3FI6HOsojrgmnw3cCbUtsQ1DNOq32wJsjOt7vLvfIniyyuE1DIYegGcuFmn+jgyw==}
 
   antlr4ng@3.0.16:
     resolution: {integrity: sha512-DQuJkC7kX3xunfF4K2KsWTSvoxxslv+FQp/WHQZTJSsH2Ec3QfFmrxC3Nky2ok9yglXn6nHM4zUaVDxcN5f6kA==}
+
+  antlr4ng@3.1.0:
+    resolution: {integrity: sha512-1C7bvHH80A/GLeHHYokbSL21cttz3FMgE0Sm07nzMHt7cOn9hTifGGqzc/WEsZ040cv19H63rlhmSCkTU6ZGxw==}
 
   anymatch@3.1.3:
     resolution: {integrity: sha512-KMReFUr0B4t+D+OBkjR3KYqvocp2XaSzO55UcB6mgQMd3KbcE+mWTyvVV7D/zsdEbNnV6acZUutkiHQXvTr1Rw==}
@@ -2234,6 +2238,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@9.3.5:
     resolution: {integrity: sha512-e1LleDykUz2Iu+MTYdkSsuWX8lvAjAcs0Xef0lNIu0S2wOAzuTxCJtcd9S3cijlwYF18EsU3rzb8jPVobxDh9Q==}
@@ -5541,13 +5546,15 @@ snapshots:
       stringtemplate4ts: 1.0.9
       unicode-properties: 1.4.1
 
-  antlr4-c3@3.4.4:
+  antlr4-c3@3.5.1:
     dependencies:
-      antlr4ng: 3.0.16
+      antlr4ng: 3.1.0
 
   antlr4ng@3.0.15: {}
 
   antlr4ng@3.0.16: {}
+
+  antlr4ng@3.1.0: {}
 
   anymatch@3.1.3:
     dependencies:
