@@ -88,6 +88,14 @@ describe("$uuid", () => {
     return result;
   };
 
+  test("UUID calls require the $uuid receiver", () => {
+    error("uuidv4()");
+    error(`createGuid("${namespace}")`);
+    for (const prefix of ["uuidv", "createGuid"]) {
+      assert.equal(complete(prefix).items.length, 0);
+    }
+  });
+
   for (const v of versions) {
     const fn = generator(v);
     const args = named.includes(v) ? `"sample", "${namespace}"` : "";
@@ -128,6 +136,10 @@ describe("$uuid", () => {
         error(`${fn}(1,"${namespace}")`);
         error(`${fn}("x",false)`);
         error(`${fn}("x",${generator(4)}())`);
+        assert.match(
+          error(`${fn}(toIfcDate("2010-10-10"), "${namespace}")`).message,
+          /name.*string/,
+        );
       });
     }
   }
@@ -159,6 +171,15 @@ describe("$uuid", () => {
         original,
       );
     }
+  });
+
+  test("nested namespaces distinguish ambiguous delimiter-separated pairs", () => {
+    const id = (first, second) =>
+      run(
+        `$uuid.createGuid($uuid.v5("${second}", $uuid.v5("${first}", "${namespace}").toString()))`,
+      ).getValue();
+    assert.equal(["A|B", "C"].join("|"), ["A", "B|C"].join("|"));
+    assert.notEqual(id("A|B", "C"), id("A", "B|C"));
   });
 
   for (const fn of [...versions.map(generator), guid]) {
