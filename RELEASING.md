@@ -1,11 +1,12 @@
 # Releasing packages
 
-The three workspace packages are versioned independently with Changesets and
+The four workspace packages are versioned independently with Changesets and
 published together when their dependency graph requires it:
 
 1. `@ifc-expressions/core`
 2. `@ifc-expressions/units`
 3. `@ifc-expressions/units-qudtlib`
+4. `@ifc-expressions/uuid`
 
 Changesets updates dependent peer ranges when a dependency bump makes the
 current range invalid. It builds a publish plan and packs the unpublished
@@ -33,7 +34,7 @@ runs on Node.js 26.13.1 with npm 11.20.0 and uses OIDC to submit the verified
 tarballs to npm with their planned dist-tags.
 
 Review the exact versions under **Staged Packages** on npm and approve them
-with 2FA. Approve the core first, followed by the units package and the QUDT
+with 2FA. Approve core before UUID and units, and units before the QUDT
 provider when they are part of the same release. After verifying the versions
 are public, create the GitHub releases with tags named `<package>@<version>`
 and target the commit that produced the tarballs.
@@ -52,8 +53,8 @@ return to stable releases.
    prevent self-review if the repository's plan supports those controls.
 3. Create a more restrictive `npm-unpublish` environment with required
    reviewers. Add a granular npm access token named
-   `NPMJS_UNPUBLISH_TOKEN` to this environment only. Limit it to these three
-   packages and revoke it whenever it is no longer needed. npm trusted
+   `NPMJS_UNPUBLISH_TOKEN` to this environment only. Limit it to the packages listed in the
+   unpublish workflow and revoke it whenever it is no longer needed. npm trusted
    publishing does not authorize unpublishing.
 4. Remove the obsolete `MMS_GITHUB_TOKEN` and `NPMJS_ACCESS_TOKEN` repository
    secrets after the new flow has been verified.
@@ -70,7 +71,7 @@ Configure a trusted publisher for each scoped package on npm:
 - allowed actions: staged publishing only
 
 Do this independently for `@ifc-expressions/core`, `@ifc-expressions/units`,
-and `@ifc-expressions/units-qudtlib`. The staging job receives an OIDC token only
+`@ifc-expressions/units-qudtlib`, and `@ifc-expressions/uuid`. The staging job receives an OIDC token only
 after the build-and-pack job has succeeded and the protected environment has
 approved the job. Replace an older trusted publisher configuration that only
 allows direct publishing. Configure the trusted publisher shortly before its
